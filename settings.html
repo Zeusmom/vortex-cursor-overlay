@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>涡量鼠标流线 · 设置</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:radial-gradient(120% 100% at 15% 0%,#1b1533 0%,#0d0a17 55%,#08060e 100%);
+    color:#e8e3ff;font:13px/1.5 "Microsoft YaHei UI","Segoe UI",system-ui,sans-serif;
+    user-select:none;overflow:hidden
+  }
+  .wrap{padding:20px 22px 18px}
+  h1{margin:0 0 2px;font-size:16px;font-weight:600;letter-spacing:.4px}
+  .sub{margin:0 0 18px;font-size:11.5px;color:#8f86b8}
+  .card{
+    background:rgba(255,255,255,.045);border:1px solid rgba(150,130,255,.16);
+    border-radius:12px;padding:14px 14px 6px;margin-bottom:12px
+  }
+  .row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;min-height:38px}
+  .row + .row{border-top:1px solid rgba(255,255,255,.05)}
+  .label{font-size:13px}
+  .hint{font-size:11px;color:#847cae;margin-top:2px}
+  .val{font-variant-numeric:tabular-nums;color:#b9adff;font-size:12.5px;min-width:52px;text-align:right}
+  input[type=range]{
+    -webkit-appearance:none;width:100%;height:4px;border-radius:2px;margin:8px 0 12px;
+    background:linear-gradient(90deg,#6d5bd0 0%,#8f7bff var(--p,50%),rgba(255,255,255,.12) var(--p,50%));
+    outline:none
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#f0ecff;
+    border:2px solid #8f7bff;box-shadow:0 0 10px rgba(143,123,255,.75);cursor:pointer
+  }
+  .switch{position:relative;width:40px;height:22px;flex:0 0 auto}
+  .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .track{
+    position:absolute;inset:0;border-radius:11px;background:rgba(255,255,255,.14);
+    transition:background .18s
+  }
+  .track::after{
+    content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;
+    background:#fff;transition:transform .18s
+  }
+  .switch input:checked + .track{background:#7a63ee}
+  .switch input:checked + .track::after{transform:translateX(18px)}
+  .chips{display:flex;gap:8px;margin:2px 0 10px}
+  .chip{
+    flex:1;text-align:center;padding:6px 0;border-radius:8px;cursor:pointer;font-size:12px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(150,130,255,.16);color:#cfc7f2;
+    transition:all .15s
+  }
+  .chip:hover{background:rgba(143,123,255,.2)}
+  .chip.on{background:rgba(143,123,255,.38);border-color:#8f7bff;color:#fff}
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:11px;color:#7d75a3}
+  .reset{
+    background:none;border:1px solid rgba(150,130,255,.24);color:#a99ee0;border-radius:7px;
+    padding:4px 10px;font-size:11.5px;cursor:pointer
+  }
+  .reset:hover{border-color:#8f7bff;color:#e8e3ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>涡量鼠标流线</h1>
+  <p class="sub">桌面全局鼠标特效 · 设置会立即生效并自动保存</p>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <div class="label">流线大小</div>
+        <div class="hint">尾迹长度、摆动幅度与涟漪半径</div>
+      </div>
+      <div class="val" id="scaleVal">100%</div>
+    </div>
+    <input type="range" id="scale" min="60" max="250" step="5" value="100">
+    <div class="chips" id="scalePresets">
+      <div class="chip" data-v="80">小</div>
+      <div class="chip" data-v="100">中</div>
+      <div class="chip" data-v="150">大</div>
+      <div class="chip" data-v="200">特大</div>
+    </div>
+    <div class="row">
+      <div>
+        <div class="label">流线强度</div>
+        <div class="hint">越高越亮、越明显</div>
+      </div>
+      <div class="val" id="gainVal">90%</div>
+    </div>
+    <input type="range" id="gain" min="30" max="150" step="5" value="90">
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <div class="label">启用效果</div>
+        <div class="hint">关闭后覆盖层完全隐藏</div>
+      </div>
+      <label class="switch"><input type="checkbox" id="enabled"><span class="track"></span></label>
+    </div>
+    <div class="row">
+      <div>
+        <div class="label">左键涟漪</div>
+        <div class="hint">点击时扩散的椭圆波纹</div>
+      </div>
+      <label class="switch"><input type="checkbox" id="clickwave"><span class="track"></span></label>
+    </div>
+    <div class="row">
+      <div>
+        <div class="label">开机自动启动</div>
+        <div class="hint">登录后静默运行，不弹设置页</div>
+      </div>
+      <label class="switch"><input type="checkbox" id="autostart"><span class="track"></span></label>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Ctrl+Alt+M 开关 · Ctrl+Alt+S 设置 · Ctrl+Alt+Q 退出</span>
+    <button class="reset" id="reset">恢复默认</button>
+  </div>
+</div>
+<script src="settings.js"></script>
+</body>
+</html>
